@@ -19,7 +19,7 @@ button{font:600 17px Barlow,sans-serif;padding:12px 20px;border:2px solid var(--
 .hero>div{flex:1 1 320px}
 .plate{display:flex;flex-direction:column;text-align:center;padding:24px;background:#fff;color:var(--navy);border:10px solid var(--yellow);transform:rotate(-3deg);font-size:30px;transition:transform .3s}
 .plate:hover{transform:rotate(0)}
-.plate b{font-size:180px;font-style:italic}
+.plate b{font-size:clamp(112px,28vw,180px);font-style:italic}
 .tape{height:18px;background:repeating-linear-gradient(115deg,var(--orange) 0 28px,var(--yellow) 28px 56px)}
 .count{text-align:center}
 #countdown{font-size:clamp(40px,8vw,96px);margin:16px 0 0;font-variant-numeric:tabular-nums}
@@ -29,7 +29,7 @@ a:hover>h3{text-decoration:underline}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 [aria-pressed=true]{background:var(--navy);color:#fff}
 .stages{list-style:none;padding:0}
-.stages li{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:24px 0;border-bottom:2px solid var(--navy)}
+.stages li{display:grid;grid-template-columns:2fr 1.3fr 1fr 1.5fr;align-items:center;gap:12px;padding:24px 0;border-bottom:2px solid var(--navy)}
 .stages li[hidden]{display:none}
 strong{font-size:28px}
 form{display:grid;gap:16px;max-width:520px}
@@ -38,3 +38,18 @@ input{font:inherit;padding:12px;border:2px solid var(--navy)}
 footer{background:var(--navy);color:#fff}
 @media(max-width:620px){.menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:4px}nav.open{display:flex}}
 @media(prefers-reduced-motion:reduce){.plate{transition:none}}
+
+body{display:flex;flex-direction:column;min-height:100vh}
+main{flex:1}
+h1,h2,h3{text-wrap:balance}
+p{max-width:65ch}
+.count p{margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.bar :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:var(--yellow)}
+.skip{position:absolute;left:-999px;background:var(--yellow);padding:12px;z-index:1}
+.skip:focus{left:8px;top:8px}
+.btn:hover{background:#fff}
+form .btn:hover{background:var(--navy);color:#fff}
+input{background:#fff;color:inherit;min-width:0}
+.stages strong{justify-self:start;background:var(--yellow);padding:8px 14px;border:2px solid var(--navy)}
+@media(max-width:720px){.stages li{grid-template-columns:1fr 1fr}.stages h3,.stages strong{grid-column:1/-1}}
