@@ -1,0 +1,32 @@
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', () => {
+  const open = document.getElementById('nav').classList.toggle('open');
+  menu.setAttribute('aria-expanded', open);
+});
+
+const clock = document.getElementById('countdown');
+if (clock) {
+  const target = new Date(clock.dataset.date);
+  const tick = () => {
+    const s = Math.floor((target - Date.now()) / 1000);
+    if (s <= 0) { clock.textContent = 'The rally has started'; return; }
+    clock.textContent = `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === button));
+    document.querySelectorAll('[data-day]').forEach(row => {
+      row.hidden = button.dataset.filter !== 'all' && row.dataset.day !== button.dataset.filter;
+    });
+  });
+});
+
+const form = document.getElementById('entry');
+if (form) form.addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('result').textContent = 'Details look complete. This is a demo, so nothing has been sent.';
+});
