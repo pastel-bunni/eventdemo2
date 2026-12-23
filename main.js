@@ -9,7 +9,12 @@ if (clock) {
   const target = new Date(clock.dataset.date);
   const tick = () => {
     const s = Math.floor((target - Date.now()) / 1000);
-    if (s <= 0) { clock.textContent = 'The meet has started'; return; }
+    if (s <= 0) {
+      const over = Date.now() >= new Date(clock.dataset.end);
+      clock.previousElementSibling.textContent = over ? 'That’s a wrap' : 'Gates are open';
+      clock.textContent = over ? 'See you next year' : 'The meet has started';
+      return;
+    }
     clock.textContent = `${Math.floor(s / 86400)}d ${Math.floor(s / 3600) % 24}h ${Math.floor(s / 60) % 60}m ${s % 60}s`;
   };
   tick();
