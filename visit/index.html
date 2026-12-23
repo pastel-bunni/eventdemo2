@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visit | Placeholder Place Car Meet</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<title>Bring your car | Placeholder Place Car Meet</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Racing+Sans+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -12,13 +12,15 @@
 <header class="bar">
 <a class="logo" href="../index.html">Placeholder Place Car Meet</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><a href="../">Home</a><a href="../schedule/">Schedule</a><a href="../visit/">Visit</a><a href="../register/" aria-current="page">Bring your car</a></nav></header></header>
+<nav id="nav"><a href="../index.html">Home</a><a href="../schedule/index.html">Schedule</a><a href="../visit/index.html">Visit</a><a href="../register/index.html" aria-current="page">Bring your car</a></nav></header>
 <main id="main">
-<section><h1>Plan your visit</h1><p>Everything happens at Placeholder Place.</p></section>
-<section class="cards">
-<div><h3>Parking</h3><p>Visitors park in the signed area, separate from the show bays.</p></div>
-<div><h3>Food and drink</h3><p>Coffee and hot food stalls are open all day.</p></div>
-<div><h3>Site rules</h3><p>No burnouts, revving or racing. Ask before touching a car.</p></div></section>
+<section><h1>Book a show space</h1><p>Booking closes 14 May 2027. Space fee: £10.</p>
+<form id="entry">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Car make and model<input name="car" required></label>
+<label>Show area<select name="area"><option>Classics</option><option>Modified</option><option>Modern</option></select></label>
+<button class="btn">Check booking</button><p id="result" role="status"></p></form></section>
 </main>
 <footer>© 2026 Placeholder Place Car Meet ~ portfolio entry 4 me :3</footer>
 <script src="../main.js"></script>
